@@ -12,6 +12,7 @@
 @import "./chart-language.css";
 @import "./workspace-fonts.css";
 @import "./responsive.css";
+@import "./page-transition.css";
 /* Shared semantic defaults include calendar popovers and metric comparisons. */
 @plugin "@tailwindcss/forms";
 

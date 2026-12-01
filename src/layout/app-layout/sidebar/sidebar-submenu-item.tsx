@@ -1,6 +1,6 @@
 "use client";
 
-import { Link } from "@/i18n/navigation";
+import NavigationLink from "@/components/main/security/shell/page-transition/navigation-link";
 import { cn } from "@/utils";
 import { useTranslations } from "next-intl";
 import { SubItem } from "./types";
@@ -18,7 +18,7 @@ export default function SidebarSubmenuItem({
 
   return (
     <li>
-      <Link
+      <NavigationLink
         href={subItem.path}
         aria-current={isActive ? "page" : undefined}
         target={subItem.target}
@@ -56,7 +56,7 @@ export default function SidebarSubmenuItem({
             </span>
           )}
         </span>
-      </Link>
+      </NavigationLink>
     </li>
   );
 }

@@ -1,0 +1,106 @@
+/* The header owns the loader, so it stays at the main area's top edge. */
+.sec-navigation-progress {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -1px;
+  height: 2px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sec-navigation-progress > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--color-sec-accent);
+  transform-origin: left;
+}
+[dir="rtl"] .sec-navigation-progress > span {
+  transform-origin: right;
+}
+.sec-navigation-progress[data-state="idle"] {
+  visibility: hidden;
+}
+.sec-navigation-progress[data-state="loading"] > span {
+  animation: sec-navigation-loading 12s ease-out both;
+}
+.sec-navigation-progress[data-state="complete"] > span {
+  animation: sec-navigation-complete 320ms ease-out both;
+}
+@keyframes sec-navigation-loading {
+  from {
+    transform: scaleX(0.08);
+  }
+  15% {
+    transform: scaleX(0.5);
+  }
+  50% {
+    transform: scaleX(0.75);
+  }
+  to {
+    transform: scaleX(0.9);
+  }
+}
+@keyframes sec-navigation-complete {
+  from {
+    transform: scaleX(0.9);
+    opacity: 1;
+  }
+  50% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+/* Only main participates; the rest of the shell remains the live page. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(root) {
+  display: none;
+}
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-group(security-page) {
+  animation: none;
+}
+::view-transition-old(security-page) {
+  animation: sec-page-out 180ms ease-in both;
+  mix-blend-mode: normal;
+}
+::view-transition-new(security-page) {
+  animation: sec-page-in 240ms ease-out 180ms both;
+  mix-blend-mode: normal;
+}
+@keyframes sec-page-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes sec-page-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(security-page),
+  ::view-transition-new(security-page) {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
+  .sec-navigation-progress[data-state="loading"] > span {
+    animation: none;
+    transform: scaleX(0.5);
+  }
+  .sec-navigation-progress[data-state="complete"] > span {
+    animation: none;
+    opacity: 0;
+  }
+}

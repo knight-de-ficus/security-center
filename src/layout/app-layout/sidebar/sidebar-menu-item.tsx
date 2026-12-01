@@ -6,7 +6,7 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { SidebarMenuItem as UiSidebarMenuItem } from "@/components/ui/sidebar";
-import { Link } from "@/i18n/navigation";
+import NavigationLink from "@/components/main/security/shell/page-transition/navigation-link";
 import { ChevronDownIcon } from "@/icons";
 import { cn } from "@/utils";
 import { useTranslations } from "next-intl";
@@ -50,7 +50,7 @@ export default function SidebarMenuItem({
           <CollapsibleTrigger
             aria-label={t(`items.${nav.key}`)}
             className={cn(
-              "group menu-item h-10 justify-start overflow-hidden cursor-pointer",
+              "group menu-item h-10 cursor-pointer justify-start overflow-hidden",
               isItemActive ? "menu-item-active" : "menu-item-inactive",
             )}
           >
@@ -119,7 +119,7 @@ export default function SidebarMenuItem({
         </Collapsible>
       ) : (
         nav.path && (
-          <Link
+          <NavigationLink
             href={nav.path}
             aria-label={t(`items.${nav.key}`)}
             aria-current={isDirectActive ? "page" : undefined}
@@ -148,7 +148,7 @@ export default function SidebarMenuItem({
             >
               {t(`items.${nav.key}`)}
             </span>
-          </Link>
+          </NavigationLink>
         )
       )}
     </UiSidebarMenuItem>

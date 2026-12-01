@@ -1,6 +1,7 @@
 "use client";
 
 import { Badge } from "@/components/ui/badge";
+import NavigationProgress from "@/components/main/security/shell/page-transition/progress";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import {
@@ -50,6 +51,7 @@ export default function AppHeader() {
       data-tailadmin-header
       className="sticky top-0 z-50 flex w-full shrink-0 border-gray-200 bg-background xl:border-b dark:border-border dark:bg-background"
     >
+      <NavigationProgress className="sec-navigation-progress" />
       <div className="flex grow flex-col items-center justify-between xl:flex-row xl:px-6">
         {/* Left side content */}
         <div className="flex w-full items-center justify-between gap-2 border-b border-gray-200 px-3 py-3 sm:gap-4 xl:justify-normal xl:border-b-0 xl:px-0 xl:py-4 dark:border-border">
