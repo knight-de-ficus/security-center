@@ -819,6 +819,8 @@ pre[class*="language-"].line-numbers {
   --radius-sec-band: 4px;
   --radius-sec-small: 2px;
   --radius-sec-full: 50%;
+  /* Switch geometry stays pill-shaped independently of theme corner settings. */
+  --radius-sec-switch: 9999px;
   --text-sec-metric: 2.5rem;
   --text-sec-metric--line-height: 3rem;
   --text-sec-small-metric: 1.5rem;
