@@ -1,5 +1,5 @@
 /* Brand fields establish hierarchy; blue is reserved for actions and selection. */
-.tailadmin-shell [data-slot="sidebar-inner"] {
+.tailadmin-sidebar-surface {
   --color-sec-ink: var(--color-sec-brand-ink);
   --color-sec-muted: var(--color-sec-brand-muted);
   --color-sec-faint: var(--color-sec-brand-muted);
@@ -12,10 +12,10 @@
   color: var(--color-sec-brand-ink);
   background: var(--color-sec-brand-surface);
 }
-.tailadmin-shell [data-slot="sidebar-inner"] .menu-item svg {
+.tailadmin-sidebar-surface .menu-item svg {
   color: inherit;
 }
-.tailadmin-shell [data-slot="sidebar-inner"] .menu-dropdown-item-active {
+.tailadmin-sidebar-surface .menu-dropdown-item-active {
   color: var(--color-sec-brand-ink);
 }
 .sec-band,

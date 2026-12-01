@@ -39,6 +39,15 @@ export default function SecurityChart({
     palette["data-category-4"],
   ];
   const options: ApexOptions = {
+    responsive: [
+      {
+        breakpoint: 640,
+        options: {
+          xaxis: { tickAmount: 3 },
+          grid: { padding: { top: 4, right: 4, bottom: 0, left: 0 } },
+        },
+      },
+    ],
     chart: {
       toolbar: { show: false },
       zoom: { enabled: false },

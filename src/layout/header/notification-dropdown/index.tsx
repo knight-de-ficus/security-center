@@ -59,6 +59,7 @@ export default function NotificationDropdown() {
         align="end"
         sideOffset={12}
         positionMethod="fixed"
+        collisionPadding={12}
         className="tailadmin-header-menu em-surface w-87.5 overflow-hidden p-3 sm:w-90.25"
       >
         <div className="flex items-center justify-between pb-3">

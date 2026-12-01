@@ -20,15 +20,20 @@
   color: var(--color-sec-ink);
 }
 .tailadmin-shell .menu-item-active,
-.tailadmin-shell .menu-dropdown-item-active {
+.tailadmin-shell .menu-dropdown-item-active,
+.tailadmin-sidebar-surface .menu-item-active,
+.tailadmin-sidebar-surface .menu-dropdown-item-active {
   background: var(--color-sec-accent-soft);
   color: var(--color-sec-ink);
 }
-.tailadmin-shell .menu-item-icon-active {
+.tailadmin-shell .menu-item-icon-active,
+.tailadmin-sidebar-surface .menu-item-icon-active {
   color: var(--color-sec-ink);
 }
 .tailadmin-shell .menu-item-inactive:hover,
-.tailadmin-shell .menu-dropdown-item-inactive:hover {
+.tailadmin-shell .menu-dropdown-item-inactive:hover,
+.tailadmin-sidebar-surface .menu-item-inactive:hover,
+.tailadmin-sidebar-surface .menu-dropdown-item-inactive:hover {
   background: var(--color-sec-subtle);
   color: var(--color-sec-ink);
 }

@@ -70,6 +70,7 @@ export default function UserDropdown() {
         align="end"
         sideOffset={12}
         positionMethod="fixed"
+        collisionPadding={12}
         className="tailadmin-header-menu w-65 p-3"
       >
         <div className="px-3 py-2">

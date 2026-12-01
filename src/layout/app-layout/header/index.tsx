@@ -16,7 +16,8 @@ import ThemeToggleButton from "@/layout/header/theme-toggler";
 import UserDropdown from "@/layout/header/user-dropdown";
 import { cn } from "@/utils";
 import { useTranslations } from "next-intl";
-import { TailadminLogo } from "@/icons";
+import Image from "next/image";
+import withBasePath from "@/utils/with-base-path";
 import { useEffect, useRef, useState } from "react";
 
 export default function AppHeader() {
@@ -66,12 +67,26 @@ export default function AppHeader() {
             )}
           </Button>
 
-          <Link href="/" className="xl:hidden">
-            <TailadminLogo
-              width={154}
-              height={32}
-              role="img"
-              aria-label="TailAdmin"
+          <Link
+            href="/"
+            className="flex h-11 items-center xl:hidden"
+            aria-label="Kdf"
+          >
+            <Image
+              src={withBasePath("/images/brand/kdf_black.png")}
+              width={800}
+              height={500}
+              alt=""
+              className="h-9 w-auto object-contain dark:hidden"
+              unoptimized
+            />
+            <Image
+              src={withBasePath("/images/brand/kdf_white.png")}
+              width={800}
+              height={500}
+              alt=""
+              className="hidden h-9 w-auto object-contain dark:block"
+              unoptimized
             />
           </Link>
 

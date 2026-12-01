@@ -3,7 +3,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 export default function DefaultAvatar() {
   return (
-    <div className="flex flex-col items-center justify-start gap-5 sm:flex-row">
+    <div className="flex flex-wrap items-center justify-start gap-4">
       <Avatar size="xs">
         <AvatarImage
           src={withBasePath("/images/user/user-01.jpg")}

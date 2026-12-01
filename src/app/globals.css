@@ -11,6 +11,7 @@
 @import "./theme-presets.css";
 @import "./chart-language.css";
 @import "./workspace-fonts.css";
+@import "./responsive.css";
 /* Shared semantic defaults include calendar popovers and metric comparisons. */
 @plugin "@tailwindcss/forms";
 
@@ -827,10 +828,10 @@ pre[class*="language-"].line-numbers {
 .dark {
   --color-sec-canvas: hsl(220 12.73% 10.78%);
   --color-sec-surface: hsl(220 12.82% 15.29%);
-  --color-sec-subtle: hsl(220 12.50% 18.82%);
+  --color-sec-subtle: hsl(220 12.5% 18.82%);
   --color-sec-border: hsl(220 9.72% 28.24%);
   --color-sec-control: hsl(220 10.77% 61.76%);
-  --color-sec-ink: hsl(220 25.00% 95.29%);
+  --color-sec-ink: hsl(220 25% 95.29%);
   --color-sec-muted: hsl(220 13.51% 78.24%);
   --color-sec-faint: hsl(220 12.05% 67.45%);
   /* Dark surfaces use a lighter olive action for readable contrast. */
@@ -871,19 +872,19 @@ pre[class*="language-"].line-numbers {
 /* v1.2: charcoal brand fields, independent blue actions, quieter boundaries. */
 :root {
   --color-sec-brand-surface: hsl(220 11.63% 16.86%);
-  --color-sec-brand-ink: hsl(220 30.00% 96.08%);
+  --color-sec-brand-ink: hsl(220 30% 96.08%);
   --color-sec-brand-muted: hsl(220 14.29% 79.41%);
   --color-sec-brand-border: hsl(220 12.43% 33.14%);
-  --color-sec-brand-hover: hsl(220 12.50% 21.96%);
+  --color-sec-brand-hover: hsl(220 12.5% 21.96%);
   --color-sec-brand-selected: hsl(220 12.33% 28.63%);
   --color-sec-brand-link: #d6e69c;
 }
 .dark {
   --color-sec-brand-surface: hsl(220 11.63% 16.86%);
-  --color-sec-brand-ink: hsl(220 30.00% 96.08%);
+  --color-sec-brand-ink: hsl(220 30% 96.08%);
   --color-sec-brand-muted: hsl(220 14.29% 79.41%);
   --color-sec-brand-border: hsl(220 12.43% 33.14%);
-  --color-sec-brand-hover: hsl(220 12.50% 21.96%);
+  --color-sec-brand-hover: hsl(220 12.5% 21.96%);
   --color-sec-brand-selected: hsl(220 12.33% 28.63%);
   --color-sec-brand-link: #d6e69c;
 }
