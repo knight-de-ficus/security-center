@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 
 export default function ThemeToggler() {
   const { toggleTheme } = useTheme();
-  const t = useTranslations("security");
+  const t = useTranslations("template");
 
   return (
     <Button

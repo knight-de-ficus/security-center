@@ -1,0 +1,32 @@
+.em-table-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+}
+.em-table-controls > [data-slot="input"] {
+  width: min(100%, 320px);
+}
+.em-table-page-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.em-table-page-controls > span {
+  color: var(--color-sec-muted);
+  font-size: 0.75rem;
+}
+.em-heatmap .sec-heatmap-row > div {
+  grid-template-columns: repeat(var(--heatmap-columns), minmax(0, 1fr));
+}
+.em-heatmap .sec-heatmap-labels {
+  grid-template-columns: 110px repeat(var(--heatmap-groups), minmax(0, 1fr));
+}
+
+.em-heatmap [data-missing] {
+  background: transparent;
+  border: 1px dashed var(--color-sec-border);
+}

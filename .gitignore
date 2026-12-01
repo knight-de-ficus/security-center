@@ -1,4 +1,3 @@
-docs
 .idea
 .taste-skill
 AGENT.md
@@ -45,3 +44,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Track only essential Agent and architecture/integration documentation.
+!/AGENTS.md
+!/docs/
+/docs/*
+!/docs/frontend-template.md

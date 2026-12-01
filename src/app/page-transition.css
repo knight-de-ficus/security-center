@@ -1,3 +1,8 @@
+:root {
+  --motion-page-out: 180ms;
+  --motion-page-in: 240ms;
+  --motion-progress-complete: 320ms;
+}
 /* The header owns the loader, so it stays at the main area's top edge. */
 .sec-navigation-progress {
   position: absolute;
@@ -24,7 +29,8 @@
   animation: sec-navigation-loading 12s ease-out both;
 }
 .sec-navigation-progress[data-state="complete"] > span {
-  animation: sec-navigation-complete 320ms ease-out both;
+  animation: sec-navigation-complete var(--motion-progress-complete) ease-out
+    both;
 }
 @keyframes sec-navigation-loading {
   from {
@@ -69,11 +75,12 @@
   animation: none;
 }
 ::view-transition-old(security-page) {
-  animation: sec-page-out 180ms ease-in both;
+  animation: sec-page-out var(--motion-page-out) ease-in both;
   mix-blend-mode: normal;
 }
 ::view-transition-new(security-page) {
-  animation: sec-page-in 240ms ease-out 180ms both;
+  animation: sec-page-in var(--motion-page-in) ease-out var(--motion-page-out)
+    both;
   mix-blend-mode: normal;
 }
 @keyframes sec-page-out {

@@ -1,6 +1,6 @@
 "use client";
 
-import NavigationLink from "@/components/main/security/shell/page-transition/navigation-link";
+import NavigationLink from "@/components/common/page-transition/navigation-link";
 import { cn } from "@/utils";
 import { useTranslations } from "next-intl";
 import { SubItem } from "./types";

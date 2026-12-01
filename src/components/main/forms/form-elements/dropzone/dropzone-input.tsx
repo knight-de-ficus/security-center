@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
-import { useDropzone } from "react-dropzone";
+import { useDropzone, type DropzoneOptions } from "react-dropzone";
 import Image from "next/image";
 import { UploadIcon, TrashBinIcon, EyeIcon } from "@/icons";
 import { Button } from "@/components/ui/button";
@@ -16,7 +16,30 @@ interface FileWithPreview extends File {
   preview?: string;
 }
 
-export default function DropzoneInput() {
+export interface DropzoneInputProps {
+  onFilesChange?: (files: File[]) => void;
+  accept?: DropzoneOptions["accept"];
+  maxSize?: number;
+  maxFiles?: number;
+  disabled?: boolean;
+  description?: string;
+  onDropRejected?: DropzoneOptions["onDropRejected"];
+}
+const defaultAccept = {
+  "image/png": [".png"],
+  "image/jpeg": [".jpg", ".jpeg"],
+  "image/webp": [".webp"],
+  "image/svg+xml": [".svg"],
+};
+export default function DropzoneInput({
+  onFilesChange,
+  accept = defaultAccept,
+  maxSize = 5 * 1024 * 1024,
+  maxFiles = 0,
+  disabled = false,
+  description,
+  onDropRejected,
+}: DropzoneInputProps) {
   const [files, setFiles] = useState<FileWithPreview[]>([]);
   const [previewImage, setPreviewImage] = useState<FileWithPreview | null>(
     null,
@@ -29,27 +52,31 @@ export default function DropzoneInput() {
     filesRef.current = files;
   }, [files]);
 
-  const onDrop = useCallback((acceptedFiles: File[]) => {
-    setFiles((prevFiles) => [
-      ...prevFiles,
-      ...acceptedFiles.map((file) =>
-        Object.assign(file, {
-          preview: file.type.startsWith("image/")
-            ? URL.createObjectURL(file)
-            : undefined,
-        }),
-      ),
-    ]);
-  }, []);
-
+  const onDrop = useCallback(
+    (acceptedFiles: File[]) => {
+      const next = [
+        ...files,
+        ...acceptedFiles.map((file) =>
+          Object.assign(file, {
+            preview: file.type.startsWith("image/")
+              ? URL.createObjectURL(file)
+              : undefined,
+          }),
+        ),
+      ];
+      setFiles(next);
+      onFilesChange?.(next);
+    },
+    [files, onFilesChange],
+  );
   const removeFile = (fileName: string) => {
-    setFiles((prevFiles) => {
-      const target = prevFiles.find((f) => f.name === fileName);
-      if (target?.preview) {
-        URL.revokeObjectURL(target.preview);
-      }
-      return prevFiles.filter((f) => f.name !== fileName);
+    const removed = files.filter((file) => file.name === fileName);
+    removed.forEach((file) => {
+      if (file.preview) URL.revokeObjectURL(file.preview);
     });
+    const next = files.filter((file) => file.name !== fileName);
+    setFiles(next);
+    onFilesChange?.(next);
   };
 
   const handleOpenPreview = (file: FileWithPreview) => {
@@ -75,13 +102,11 @@ export default function DropzoneInput() {
     isFocused,
   } = useDropzone({
     onDrop,
-    accept: {
-      "image/png": [".png"],
-      "image/jpeg": [".jpg", ".jpeg"],
-      "image/webp": [".webp"],
-      "image/svg+xml": [".svg"],
-    },
-    maxSize: 5 * 1024 * 1024,
+    accept,
+    maxSize,
+    maxFiles: maxFiles > 0 ? Math.max(1, maxFiles - files.length) : 0,
+    disabled: disabled || (maxFiles > 0 && files.length >= maxFiles),
+    onDropRejected,
   });
 
   const getBorderColor = () =>
@@ -123,9 +148,10 @@ export default function DropzoneInput() {
 
           {/* Subtitle */}
           <p className="em-upload-help">
-            {isDragReject
-              ? "Only PNG, JPG, WebP, and SVG images up to 5MB are allowed"
-              : "Drag and drop your PNG, JPG, WebP, SVG images here or browse"}
+            {description ??
+              (isDragReject
+                ? "Only PNG, JPG, WebP, and SVG images up to 5MB are allowed"
+                : "Drag and drop your PNG, JPG, WebP, SVG images here or browse")}
           </p>
 
           {/* Browse Action */}
@@ -149,6 +175,7 @@ export default function DropzoneInput() {
                   if (f.preview) URL.revokeObjectURL(f.preview);
                 });
                 setFiles([]);
+                onFilesChange?.([]);
               }}
               className="text-xs font-medium text-error-500 hover:text-error-600 dark:text-error-400"
             >

@@ -1,4 +1,5 @@
 "use client";
+import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -12,11 +13,13 @@ import { owners, severities, statuses } from "../data";
 import type { Vulnerability } from "../types";
 interface EditProps {
   item: Vulnerability;
-  onSave: (v: Vulnerability) => void;
+  onSave: (v: Vulnerability) => void | Promise<void>;
   onCancel: () => void;
 }
 export default function EditForm({ item, onSave, onCancel }: EditProps) {
   const t = useTranslations("security");
+  const ui = useTranslations("template");
+  const [submitError, setSubmitError] = useState("");
   const schema = z.object({
     owner: z.string().min(1, t("required")),
     severity: z.enum(["critical", "high", "medium", "low"]),
@@ -35,7 +38,7 @@ export default function EditForm({ item, onSave, onCancel }: EditProps) {
     register,
     control,
     handleSubmit,
-    formState: { errors, isDirty },
+    formState: { errors, isDirty, isSubmitting },
   } = useForm<Values>({
     resolver: zodResolver(schema),
     defaultValues: {
@@ -49,7 +52,14 @@ export default function EditForm({ item, onSave, onCancel }: EditProps) {
   return (
     <form
       className="sec-edit-form"
-      onSubmit={handleSubmit((values) => onSave({ ...item, ...values }))}
+      onSubmit={handleSubmit(async (values) => {
+        setSubmitError("");
+        try {
+          await onSave({ ...item, ...values });
+        } catch {
+          setSubmitError(ui("saveError"));
+        }
+      })}
     >
       <Field>
         <FieldLabel>{t("columns.owner")}</FieldLabel>
@@ -130,12 +140,22 @@ export default function EditForm({ item, onSave, onCancel }: EditProps) {
           {t("unsavedChanges")}
         </p>
       )}
+      {submitError && (
+        <p role="alert" className="em-description">
+          {submitError}
+        </p>
+      )}
       <div className="sec-detail-footer">
-        <Button variant="security-outline" type="button" onClick={onCancel}>
+        <Button
+          variant="security-outline"
+          type="button"
+          disabled={isSubmitting}
+          onClick={onCancel}
+        >
           {t("cancel")}
         </Button>
-        <Button variant="security" type="submit">
-          {t("saveChanges")}
+        <Button variant="security" type="submit" disabled={isSubmitting}>
+          {isSubmitting ? ui("saving") : t("saveChanges")}
         </Button>
       </div>
     </form>

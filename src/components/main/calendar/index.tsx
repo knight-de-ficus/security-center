@@ -32,34 +32,29 @@ import {
 import type { CalendarEvent, EventFormData } from "./types";
 import CalendarViewSelect from "./view-selector";
 
-const INITIAL_EVENTS: CalendarEvent[] = [
-  {
-    id: "1",
-    title: "Event Conf.",
-    start: new Date().toISOString().split("T")[0],
-    extendedProps: { calendar: "Danger" },
-  },
-  {
-    id: "2",
-    title: "Meeting",
-    start: new Date(Date.now() + 86400000).toISOString().split("T")[0],
-    extendedProps: { calendar: "Success" },
-  },
-  {
-    id: "3",
-    title: "Workshop",
-    start: new Date(Date.now() + 172800000).toISOString().split("T")[0],
-    end: new Date(Date.now() + 259200000).toISOString().split("T")[0],
-    extendedProps: { calendar: "Primary" },
-  },
-];
-
-export default function Calendar() {
+import { initialEvents as demoEvents } from "./data";
+export interface CalendarProps {
+  initialEvents?: CalendarEvent[];
+  events?: CalendarEvent[];
+  onEventsChange?: (events: CalendarEvent[]) => void;
+}
+export default function Calendar({
+  initialEvents = demoEvents,
+  events: controlledEvents,
+  onEventsChange,
+}: CalendarProps) {
   const locale = useLocale();
   const isRtlLayout = isRtl(locale as Locale);
   const { theme } = useTheme();
 
-  const [events, setEvents] = useState<CalendarEvent[]>(INITIAL_EVENTS);
+  const [localEvents, setLocalEvents] =
+    useState<CalendarEvent[]>(initialEvents);
+  const events = controlledEvents ?? localEvents;
+  function setEvents(update: (events: CalendarEvent[]) => CalendarEvent[]) {
+    const next = update(events);
+    if (controlledEvents === undefined) setLocalEvents(next);
+    onEventsChange?.(next);
+  }
   const [selectedEvent, setSelectedEvent] = useState<CalendarEvent | null>(
     null,
   );

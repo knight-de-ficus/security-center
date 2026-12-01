@@ -1,7 +1,7 @@
 "use client";
 
 import { Badge } from "@/components/ui/badge";
-import NavigationProgress from "@/components/main/security/shell/page-transition/progress";
+import NavigationProgress from "@/components/common/page-transition/progress";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import {

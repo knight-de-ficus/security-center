@@ -6,8 +6,8 @@ import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import AppSidebar from "@/layout/app-layout/sidebar";
 import AppHeader from "@/layout/app-layout/header";
 import { ArrowUpIcon } from "@/icons";
-import PageTransitionProvider from "./page-transition";
-import PageTransitionContent from "./page-transition/content";
+import PageTransitionProvider from "@/components/common/page-transition";
+import PageTransitionContent from "@/components/common/page-transition/content";
 export default function SecurityShell({
   children,
 }: {

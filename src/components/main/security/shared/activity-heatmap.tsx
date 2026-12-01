@@ -1,13 +1,9 @@
 "use client";
 import { useTranslations } from "next-intl";
 import ComponentCard from "@/components/common/component-card";
+import ActivityHeatmap from "@/components/common/activity-heatmap";
 import { heatmap, trendDays } from "../data";
-import {
-  Tooltip,
-  TooltipTrigger,
-  TooltipContent,
-} from "@/components/ui/tooltip";
-export default function ActivityHeatmap() {
+export default function SecurityActivityHeatmap() {
   const t = useTranslations("security");
   return (
     <ComponentCard
@@ -20,44 +16,21 @@ export default function ActivityHeatmap() {
         </span>
       }
     >
-      <div className="sec-heatmap-scroll">
-        <div className="sec-heatmap-labels">
-          <span />
-          {[1, 2, 3, 4].map((v) => (
-            <span key={v}>{t("weekNumber", { week: v })}</span>
-          ))}
-        </div>
-        {heatmap.map((row) => (
-          <div className="sec-heatmap-row" key={row.team}>
-            <span>{t(`teams.${row.team}`)}</span>
-            <div>
-              {row.values.map((v, i) => (
-                <Tooltip key={i}>
-                  <TooltipTrigger
-                    className={`sec-heatmap-cell heat-${v}`}
-                    aria-label={`${t(`teams.${row.team}`)} · ${trendDays[i + 2]} · ${v} ${t("units.findings")}`}
-                  />
-                  <TooltipContent>
-                    {t(`teams.${row.team}`)} · {trendDays[i + 2]} · {v}{" "}
-                    {t("units.findings")}
-                  </TooltipContent>
-                </Tooltip>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-      <div className="sec-heatmap-key">
-        <span>{t("less")}</span>
-        {[0, 1, 2, 3, 4, 5].map((v) => (
-          <span key={v} className="sec-heatmap-key-item">
-            <i className={`heat-${v}`} aria-hidden="true" />
-            <span>{v}</span>
-          </span>
-        ))}
-        <span>{t("more")}</span>
-        <p>{t("heatmapDataset")}</p>
-      </div>
+      <ActivityHeatmap
+        rows={heatmap.map((row) => ({
+          id: row.team,
+          label: t(`teams.${row.team}`),
+          values: row.values,
+        }))}
+        categories={trendDays.slice(2)}
+        unit={t("units.findings")}
+        groups={[1, 2, 3, 4].map((week) => t("weekNumber", { week }))}
+        legend={{
+          less: t("less"),
+          more: t("more"),
+          description: t("heatmapDataset"),
+        }}
+      />
     </ComponentCard>
   );
 }

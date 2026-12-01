@@ -13,10 +13,18 @@ import {
 import { EyeCloseIcon, EyeIcon } from "@/icons";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Controller, useForm } from "react-hook-form";
 import { signUpSchema, type SignUpFormData } from "./schema";
 
-export default function SignUpFormFields() {
+export default function SignUpFormFields({
+  onSubmit,
+}: {
+  onSubmit?: (values: SignUpFormData) => void | Promise<void>;
+}) {
+  const ui = useTranslations("template");
+  const [notice, setNotice] = useState("");
+  const [failed, setFailed] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
@@ -38,8 +46,19 @@ export default function SignUpFormFields() {
     mode: "onTouched",
   });
 
-  const handleFormSubmit = async () => {
-    // handle submit action
+  const handleFormSubmit = async (values: SignUpFormData) => {
+    setNotice("");
+    setFailed(false);
+    if (!onSubmit) {
+      setNotice(ui("authDemo"));
+      return;
+    }
+    try {
+      await onSubmit(values);
+    } catch {
+      setFailed(true);
+      setNotice(ui("saveError"));
+    }
   };
 
   return (
@@ -199,6 +218,11 @@ export default function SignUpFormFields() {
           {isSubmitting ? "Signing Up..." : "Sign Up"}
         </Button>
       </div>
+      {notice && (
+        <p role={failed ? "alert" : "status"} className="em-description">
+          {notice}
+        </p>
+      )}
     </form>
   );
 }

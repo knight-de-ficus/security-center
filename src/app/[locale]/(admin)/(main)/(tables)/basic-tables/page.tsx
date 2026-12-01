@@ -1,3 +1,4 @@
+import ReusableTableExample from "@/components/main/tables/basic-tables/reusable-table-example";
 import PriorityList from "@/components/main/security/overview/priority-list";
 import Vulnerabilities from "@/components/main/security/vulnerabilities";
 import {
@@ -61,6 +62,7 @@ export default async function BasicTables({
         <p className="em-description">{t("registerDescription")}</p>
         <Vulnerabilities embedded pageSize={5} />
       </section>
+      <div className="em-gallery-stack"><ReusableTableExample /></div>
     </div>
   );
 }

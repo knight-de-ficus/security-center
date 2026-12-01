@@ -1,4 +1,4 @@
-export const metricAppearances = ["contrast", "gradient", "plain"] as const;
+export const metricAppearances = ["plain", "contrast", "gradient"] as const;
 export type MetricAppearance = (typeof metricAppearances)[number];
 const storageKey = "editorial-metric-appearance-v1";
 let memoryAppearance: MetricAppearance | undefined;

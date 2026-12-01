@@ -1,5 +1,6 @@
 /* Resting cards stay grounded; hover moves only their shadow, never their layout. */
 :is(
+  [data-card-elevation],
   .sec-panel,
   .em-card,
   .em-module,
@@ -15,6 +16,7 @@
     filter 160ms ease-out;
 }
 :is(
+  [data-card-elevation],
   .sec-panel,
   .em-card,
   .em-module,
@@ -57,6 +59,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   :is(
+    [data-card-elevation],
     .sec-panel,
     .em-card,
     .em-module,

@@ -19,7 +19,11 @@ const ComponentCard: React.FC<ComponentCardProps> = ({
 }) => {
   if (variant === "security") {
     return (
-      <section data-columns={columns} className={`sec-panel ${className}`}>
+      <section
+        data-card-elevation
+        data-columns={columns}
+        className={`sec-panel ${className}`}
+      >
         <div className="sec-panel-header">
           <div>
             <h2>{title}</h2>
@@ -32,10 +36,15 @@ const ComponentCard: React.FC<ComponentCardProps> = ({
     );
   }
   return (
-    <div data-columns={columns} className={`em-card ${className}`}>
+    <div
+      data-card-elevation
+      data-columns={columns}
+      className={`em-card ${className}`}
+    >
       {/* Card Header */}
       <div className="em-card-header">
         <h2 className="em-card-title">{title}</h2>
+        {action}
         {desc && <p className="em-description">{desc}</p>}
       </div>
 

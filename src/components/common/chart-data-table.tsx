@@ -15,7 +15,7 @@ export default function ChartDataTable({
   categories,
   series,
 }: ChartDataTableProps) {
-  const t = useTranslations("security.workbench.chartData");
+  const t = useTranslations("template.chartData");
   const locale = useLocale();
   const format = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
   return (

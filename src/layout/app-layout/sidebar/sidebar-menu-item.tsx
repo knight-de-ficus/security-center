@@ -6,7 +6,7 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { SidebarMenuItem as UiSidebarMenuItem } from "@/components/ui/sidebar";
-import NavigationLink from "@/components/main/security/shell/page-transition/navigation-link";
+import NavigationLink from "@/components/common/page-transition/navigation-link";
 import { ChevronDownIcon } from "@/icons";
 import { cn } from "@/utils";
 import { useTranslations } from "next-intl";

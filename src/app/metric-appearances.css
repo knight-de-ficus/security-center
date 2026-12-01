@@ -165,3 +165,26 @@
 .sec-metric-settings {
   margin-block-end: 24px;
 }
+
+/* Capture default card roles at the root before metric surfaces override ink/muted. */
+:root {
+  --metric-default-surface: var(--color-sec-surface);
+  --metric-default-ink: var(--color-sec-ink);
+  --metric-default-muted: var(--color-sec-muted);
+  --metric-default-border: var(--color-sec-border);
+  --metric-default-link: var(--color-sec-link);
+  --metric-default-focus: var(--color-sec-focus);
+}
+:root.dark[data-metric-appearance="plain"]
+  .sec-metric-surface:not([data-appearance]),
+.dark .sec-metric-surface[data-appearance="plain"] {
+  --color-sec-ink: var(--metric-default-ink);
+  --color-sec-muted: var(--metric-default-muted);
+  --color-sec-faint: var(--metric-default-muted);
+  --color-sec-border: var(--metric-default-border);
+  --color-sec-link: var(--metric-default-link);
+  --color-sec-focus: var(--metric-default-focus);
+  --metric-value: var(--metric-default-ink);
+  background: var(--metric-default-surface);
+  color: var(--metric-default-ink);
+}

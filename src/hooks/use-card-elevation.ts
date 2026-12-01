@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, type RefObject } from "react";
 const cardSelector =
-  ".sec-panel,.em-card,.em-module,.sec-analysis-band,.sec-band,.sec-register,.em-table-frame,.sec-analysis-pair";
+  "[data-card-elevation],.sec-panel,.em-card,.em-module,.sec-analysis-band,.sec-band,.sec-register,.em-table-frame,.sec-analysis-pair";
 export default function useCardElevation(
   rootRef: RefObject<HTMLElement | null>,
 ) {

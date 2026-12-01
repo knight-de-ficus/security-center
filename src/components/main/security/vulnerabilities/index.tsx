@@ -9,26 +9,44 @@ import {
   ChevronLeftIcon,
   ChevronRightIcon,
 } from "@/icons";
+import AsyncState from "@/components/common/async-state";
+import { positiveInteger } from "@/components/common/data-table/model";
 import PageHeader from "../shared/page-header";
 import SecuritySelect from "../shared/select";
 import { initialVulnerabilities, severities, statuses, owners } from "../data";
 import type { Vulnerability } from "../types";
 import VulnerabilityTable from "./vulnerability-table";
 import VulnerabilityDetail from "./vulnerability-detail";
-interface VulnerabilitiesProps {
+export interface VulnerabilitiesProps {
+  initialItems?: Vulnerability[];
+  items?: Vulnerability[];
+  onSave?: (item: Vulnerability) => void | Promise<void>;
+  onItemsChange?: (items: Vulnerability[]) => void;
+  loading?: boolean;
+  error?: string | null;
+  onRetry?: () => void;
   initialSeverity?: string;
   initialTicket?: string;
   embedded?: boolean;
   pageSize?: number;
 }
 export default function Vulnerabilities({
+  initialItems = initialVulnerabilities,
+  items: controlledItems,
+  onSave,
+  onItemsChange,
+  loading,
+  error,
+  onRetry,
   initialSeverity = "all",
   initialTicket,
   embedded = false,
   pageSize = 10,
 }: VulnerabilitiesProps) {
   const t = useTranslations("security");
-  const [items, setItems] = useState(initialVulnerabilities);
+  const [localItems, setItems] = useState(initialItems);
+  const items = controlledItems ?? localItems;
+  pageSize = positiveInteger(pageSize);
   const [search, setSearch] = useState("");
   const [severity, setSeverity] = useState(
     severities.includes(initialSeverity as (typeof severities)[number])
@@ -41,8 +59,7 @@ export default function Vulnerabilities({
   const [page, setPage] = useState(0);
   // Selected row id drives both the highlighted row and the detail sheet.
   const [selectedId, setSelectedId] = useState<string | null>(
-    () =>
-      initialVulnerabilities.find((v) => v.id === initialTicket)?.id ?? null,
+    () => items.find((v) => v.id === initialTicket)?.id ?? null,
   );
   const [notice, setNotice] = useState("");
   const selected: Vulnerability | null =
@@ -86,10 +103,11 @@ export default function Vulnerabilities({
     setOwner("all");
     setPage(0);
   }
-  function save(updated: Vulnerability) {
-    setItems((current) =>
-      current.map((v) => (v.id === updated.id ? updated : v)),
-    );
+  async function save(updated: Vulnerability) {
+    await onSave?.(updated);
+    const next = items.map((v) => (v.id === updated.id ? updated : v));
+    if (controlledItems === undefined) setItems(next);
+    onItemsChange?.(next);
     setNotice(t("savedNotice", { id: updated.id }));
   }
   function exportCsv() {
@@ -226,21 +244,23 @@ export default function Vulnerabilities({
             </Button>
           </div>
         )}
-        <VulnerabilityTable
-          items={visible}
-          selectedId={selectedId}
-          onSelect={(v) => setSelectedId(v.id)}
-        />
-        {!visible.length && (
-          <div className="sec-empty">
-            <SearchIcon className="size-6" />
-            <h2>{t("noResults")}</h2>
-            <p>{t("noResultsDescription")}</p>
-            <Button variant="security-outline" onClick={reset}>
-              {t("clearFilters")}
-            </Button>
-          </div>
-        )}
+        <AsyncState loading={loading} error={error} onRetry={onRetry}>
+          <VulnerabilityTable
+            items={visible}
+            selectedId={selectedId}
+            onSelect={(v) => setSelectedId(v.id)}
+          />
+          {!visible.length && (
+            <div className="sec-empty">
+              <SearchIcon className="size-6" />
+              <h2>{t("noResults")}</h2>
+              <p>{t("noResultsDescription")}</p>
+              <Button variant="security-outline" onClick={reset}>
+                {t("clearFilters")}
+              </Button>
+            </div>
+          )}
+        </AsyncState>
         <div className="sec-pagination">
           <p>
             {t("pagination", {

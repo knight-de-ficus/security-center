@@ -14,10 +14,18 @@ import { Link } from "@/i18n/navigation";
 import { EyeCloseIcon, EyeIcon } from "@/icons";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Controller, useForm } from "react-hook-form";
 import { signInSchema, type SignInFormData } from "./schema";
 
-export default function SignInFormFields() {
+export default function SignInFormFields({
+  onSubmit,
+}: {
+  onSubmit?: (values: SignInFormData) => void | Promise<void>;
+}) {
+  const ui = useTranslations("template");
+  const [notice, setNotice] = useState("");
+  const [failed, setFailed] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
   const {
@@ -35,8 +43,19 @@ export default function SignInFormFields() {
     mode: "onTouched",
   });
 
-  const handleFormSubmit = async () => {
-    // handle submit action
+  const handleFormSubmit = async (values: SignInFormData) => {
+    setNotice("");
+    setFailed(false);
+    if (!onSubmit) {
+      setNotice(ui("authDemo"));
+      return;
+    }
+    try {
+      await onSubmit(values);
+    } catch {
+      setFailed(true);
+      setNotice(ui("saveError"));
+    }
   };
 
   return (
@@ -125,6 +144,11 @@ export default function SignInFormFields() {
           {isSubmitting ? "Signing In..." : "Sign In"}
         </Button>
       </div>
+      {notice && (
+        <p role={failed ? "alert" : "status"} className="em-description">
+          {notice}
+        </p>
+      )}
     </form>
   );
 }
