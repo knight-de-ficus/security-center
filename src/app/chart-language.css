@@ -68,3 +68,145 @@
   --color-sec-data-highlight: var(--color-sec-data-secondary-line);
   --color-sec-data-history: var(--color-sec-data-primary);
 }
+/* A chart role keeps its hue across views. Dark mode changes luminance. */
+:root {
+  --color-sec-data-discovered: #b4512d;
+  --color-sec-data-remediated: #236f77;
+  --color-sec-data-backlog: #71519a;
+  --color-sec-data-closed: #315f9b;
+  --color-sec-data-net: #596978;
+  --color-sec-data-duration: #8c661d;
+  --color-sec-data-total: #49566b;
+  --color-sec-data-workflow-open: #aa4334;
+  --color-sec-data-type-injection: #a3495c;
+  --color-sec-data-type-config: #527d78;
+  --color-sec-data-type-dependency: #847331;
+  --color-sec-data-type-credential: #ad6140;
+  --color-sec-data-type-disclosure: #795584;
+  --color-sec-data-workflow-progress: #8c661d;
+  --color-sec-department-servers: #4265a0;
+  --color-sec-department-network: #397c83;
+  --color-sec-department-product: #9b5673;
+  --color-sec-department-platform-ops: #7458a4;
+  --color-sec-department-data-ops: #ae634a;
+  --color-sec-department-identity: #8a742b;
+  --color-sec-department-security-ops: #447551;
+  --color-sec-department-cloud: #57639a;
+  --color-sec-department-workplace: #97633d;
+  --color-sec-department-quality: #9c4e50;
+}
+.dark {
+  --color-sec-data-discovered: #f6a589;
+  --color-sec-data-remediated: #78c9d0;
+  --color-sec-data-backlog: #c5a6ed;
+  --color-sec-data-closed: #93baf0;
+  --color-sec-data-net: #aebccc;
+  --color-sec-data-duration: #e8c36e;
+  --color-sec-data-total: #aab9d2;
+  --color-sec-data-workflow-open: #f2a28f;
+  --color-sec-data-type-injection: #f099af;
+  --color-sec-data-type-config: #8acac0;
+  --color-sec-data-type-dependency: #cbbb74;
+  --color-sec-data-type-credential: #efaa84;
+  --color-sec-data-type-disclosure: #caa6d5;
+  --color-sec-data-workflow-progress: #e8c36e;
+  --color-sec-department-servers: #9abcf6;
+  --color-sec-department-network: #8bcbd2;
+  --color-sec-department-product: #e5a2c5;
+  --color-sec-department-platform-ops: #bfaaeb;
+  --color-sec-department-data-ops: #f1a58b;
+  --color-sec-department-identity: #ddc478;
+  --color-sec-department-security-ops: #90c49c;
+  --color-sec-department-cloud: #a7b2ea;
+  --color-sec-department-workplace: #dfad84;
+  --color-sec-department-quality: #eba0a4;
+}
+.sec-chart-series-key {
+  display: inline-block;
+  inline-size: 1.125rem;
+  block-size: 0;
+  border-block-start: 2px solid currentColor;
+}
+.sec-chart-series-key[data-dashed] {
+  border-block-start-style: dashed;
+}
+.sec-chart-series-key[data-kind="bar"] {
+  inline-size: 0.625rem;
+  border-block-start-width: 0.625rem;
+}
+
+.sec-register-layout .sec-status-open {
+  color: var(--color-sec-data-workflow-open);
+}
+.sec-register-layout .sec-status-inProgress {
+  color: var(--color-sec-data-workflow-progress);
+  background: var(--color-sec-subtle);
+}
+.sec-register-layout .sec-status-resolved {
+  color: var(--color-sec-data-remediated);
+}
+.sec-register-layout .sec-status-closed {
+  color: var(--color-sec-data-closed);
+}
+.sec-chart-stage,
+.sec-chart-route-stage {
+  position: relative;
+  min-inline-size: 0;
+}
+.sec-chart-stage-loader {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.75rem;
+  min-block-size: min(60dvh, 34rem);
+  color: var(--color-sec-muted);
+  font-size: 0.875rem;
+}
+.sec-chart-stage > .sec-chart-stage-loader,
+.sec-chart-route-stage > .sec-chart-stage-loader {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+}
+.sec-chart-stage:has(> .sec-chart-stage-loader[data-finished="false"]),
+.sec-chart-route-stage:has(> .sec-chart-stage-loader) {
+  min-block-size: min(60dvh, 34rem);
+}
+.sec-chart-stage-loader[data-finished="true"] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--motion-page-in, 180ms) ease-out,
+    visibility 0s var(--motion-page-in, 180ms);
+}
+.sec-chart-stage-spinner {
+  inline-size: 1.625rem;
+  block-size: 1.625rem;
+  border: 2px solid var(--color-sec-border);
+  border-block-start-color: var(--color-sec-link);
+  border-radius: 50%;
+  animation: sec-chart-spin 700ms linear infinite;
+}
+.sec-chart-stage-content[data-loading="true"],
+.sec-chart-route-stage > [inert] {
+  opacity: 0;
+  visibility: hidden;
+}
+.sec-chart-stage-content[data-loading="false"] {
+  animation: sec-page-in var(--motion-page-in, 180ms) ease-out both;
+}
+@keyframes sec-chart-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sec-chart-stage-loader[data-finished="true"] {
+    transition: none;
+  }
+  .sec-chart-stage-spinner,
+  .sec-chart-stage-content[data-loading="false"] {
+    animation: none;
+  }
+}
