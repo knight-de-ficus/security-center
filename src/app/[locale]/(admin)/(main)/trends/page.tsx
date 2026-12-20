@@ -2,8 +2,8 @@ import SecurityTrends from "@/components/main/security/trends";
 import { setRequestLocale } from "next-intl/server";
 import type { Metadata } from "next";
 export const metadata: Metadata = {
-  title: "趋势分析 | VULN",
-  description: "漏洞发现与修复趋势 前端设计示例",
+  title: "仪表盘 | VULN",
+  description: "组织风险、趋势、分类与修复绩效",
 };
 export default async function Page({
   params,

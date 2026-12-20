@@ -1,80 +1,131 @@
 "use client";
-import { useState } from "react";
+import { Suspense, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import TrendChart from "./trend-chart";
+import Chart from "@/components/common/chart";
+import ChartLoadingStage, {
+  ChartLoading,
+} from "@/components/common/chart/loading-stage";
+import ComponentCard from "@/components/common/component-card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import PageHeader from "../shared/page-header";
-import PeriodControl from "../shared/period-control";
-import MetricStyleSelector from "../shared/metric-style-selector";
-import MetricSummary from "../shared/metric-summary";
+import ChartLegend from "@/components/common/chart/legend";
+import HomeMetrics from "../overview/home-metrics";
+import { demoFindings, previousFindings } from "../demo-data";
+import ClassificationShare from "./classification-share";
+import ScopeFilters from "./scope-filters";
+import TypeDistribution from "./type-distribution";
+import {
+  dashboardViews,
+  getDashboardCharts,
+  filterOrganizationItems,
+  type DashboardFilters,
+  type DashboardView,
+} from "./dashboard-data";
 
-import ActivityHeatmap from "../shared/activity-heatmap";
-import { newFindings, remediated } from "../data";
-import RemediationSpeed from "./remediation-speed";
-import FindingTypes from "./finding-types";
-export default function SecurityTrends() {
+interface DashboardChartsProps {
+  view: DashboardView;
+  filters: DashboardFilters;
+}
+
+function DashboardCharts({ view, filters }: DashboardChartsProps) {
   const t = useTranslations("security");
-  const [days, setDays] = useState(30);
-  const [view, setView] = useState<"volume" | "balance">("volume");
-  const incoming = newFindings.slice(-days),
-    outgoing = remediated.slice(-days);
-  const sum = (values: number[]) => values.reduce((a, b) => a + b, 0);
-  const net = sum(outgoing) - sum(incoming);
-  // Small supporting metrics only; redundant ratios stay out (v1.1 §29.4).
-  const stats = [
-    { key: "newFindings", value: String(sum(incoming)), unit: "findings" },
-    { key: "remediated", value: String(sum(outgoing)), unit: "findings" },
-    {
-      key: "netChangeLabel",
-      value: net < 0 ? String(net) : `+${net}`,
-      unit: "findings",
-    },
-    { key: "mttr", value: "3.6", unit: "days" },
-  ];
+  const charts = useMemo(
+    () => getDashboardCharts(view, filters, t),
+    [view, filters, t],
+  );
   return (
     <>
-      <PageHeader
-        page="trends"
-        action={
-          <>
-            <MetricStyleSelector />
-            <PeriodControl days={days} onChange={setDays} />
-          </>
-        }
-      />
-      <div
-        className="sec-analysis-tabs"
-        role="group"
-        aria-label={t("chartView")}
-      >
-        <button
-          aria-pressed={view === "volume"}
-          onClick={() => setView("volume")}
-        >
-          {t("volumeView")}
-        </button>
-        <button
-          aria-pressed={view === "balance"}
-          onClick={() => setView("balance")}
-        >
-          {t("balanceView")}
-        </button>
-        <span>{t("historyDataset")}</span>
+      {view === "classification" && <ClassificationShare />}
+      <div className="sec-demo-grid sec-dashboard-chart-grid">
+        {view === "classification" && <TypeDistribution />}
+        {charts.map(({ title, description, columns, ...chart }, index) => (
+          <ComponentCard
+            key={title}
+            title={title}
+            desc={description}
+            variant="security"
+            columns={columns ?? ([8, 4, 6, 6] as const)[index]}
+            className="sec-dashboard-plot"
+          >
+            {chart.series.length > 1 && (
+              <ChartLegend series={chart.series} kind={chart.kind} />
+            )}
+            <Chart {...chart} />
+          </ComponentCard>
+        ))}
       </div>
-      <MetricSummary
-        compact
-        label={t("analysisMetrics")}
-        items={stats.map((s) => ({
-          label: t(s.key),
-          value: s.value,
-          unit: t(`units.${s.unit}`),
-        }))}
-      />
-      <TrendChart days={days} view={view} />
-      <div className="sec-grid sec-equal-grid sec-analysis-pair">
-        <RemediationSpeed />
-        <FindingTypes />
-      </div>
-      <ActivityHeatmap />
+    </>
+  );
+}
+
+const chartCounts: Record<DashboardView, number> = {
+  organization: 4,
+  trend: 3,
+  classification: 5,
+  performance: 4,
+};
+
+function DashboardTabs({ initial }: { initial: DashboardView }) {
+  const t = useTranslations("security");
+  const [view, setView] = useState(initial);
+  const [filters, setFilters] = useState<DashboardFilters>({
+    department: "all",
+    severity: "all",
+    status: "all",
+  });
+  return (
+    <Tabs value={view} onValueChange={setView}>
+      <TabsList aria-label={t("pages.trends.title")} className="flex-wrap">
+        {dashboardViews.map((view) => (
+          <TabsTrigger key={view} value={view}>
+            {t(`demo.views.${view}`)}
+          </TabsTrigger>
+        ))}
+      </TabsList>
+      <TabsContent value={view} key={view} className="min-w-0">
+        <ChartLoadingStage chartCount={chartCounts[view]}>
+          <div className="sec-demo-stack">
+            {view === "organization" && (
+              <>
+                <ScopeFilters filters={filters} onChange={setFilters} />
+                <HomeMetrics
+                  organization
+                  scope={
+                    filters.department === "all"
+                      ? t("demo.allDepartments")
+                      : t(`demo.departments.${filters.department}`)
+                  }
+                  currentItems={filterOrganizationItems(demoFindings, filters)}
+                  earlierItems={filterOrganizationItems(
+                    previousFindings,
+                    filters,
+                  )}
+                />
+              </>
+            )}
+            <DashboardCharts view={view} filters={filters} />
+          </div>
+        </ChartLoadingStage>
+      </TabsContent>
+    </Tabs>
+  );
+}
+
+function DashboardViews() {
+  const query = useSearchParams();
+  const initial =
+    dashboardViews.find((view) => view === query.get("view")) ?? "organization";
+  return <DashboardTabs key={initial} initial={initial} />;
+}
+
+export default function SecurityTrends() {
+  return (
+    <>
+      <PageHeader page="trends" />
+      <Suspense fallback={<ChartLoading />}>
+        <DashboardViews />
+      </Suspense>
     </>
   );
 }
