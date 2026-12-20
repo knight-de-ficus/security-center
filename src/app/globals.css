@@ -14,6 +14,7 @@
 @import "./responsive.css";
 @import "./page-transition.css";
 @import "./template-components.css";
+@import "./security-workspace.css";
 /* Shared semantic defaults include calendar popovers and metric comparisons. */
 @plugin "@tailwindcss/forms";
 

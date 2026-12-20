@@ -10,7 +10,7 @@ interface SecuritySelectProps {
   value: string;
   onChange: (value: string) => void;
   label: string;
-  options: { value: string; label: string }[];
+  options: readonly { value: string; label: string }[];
 }
 export default function SecuritySelect({
   value,

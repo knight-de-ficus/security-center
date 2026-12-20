@@ -75,3 +75,13 @@ export { XIcon } from "./x";
 
 export { default as TailadminLogo } from "./tailadmin-logo.svg";
 export { calendarNextArrow, calendarPreviousArrow } from "./calendar-arrows";
+
+export { AiGovernanceLifecycleIcon } from "./ai-governance-lifecycle";
+export { WarningIcon } from "./warning";
+export { ArrowUpRightIcon } from "./arrow-up-right";
+export { ArrowDownRightIcon } from "./arrow-down-right";
+
+export { AttachmentIcon } from "./attachment";
+export { ListBulletedIcon } from "./list-bulleted";
+export { TextBoldIcon } from "./text-bold";
+export { TextHeadingIcon } from "./text-heading";
