@@ -1322,6 +1322,9 @@ body:has(.em-dialog[data-open]) .em-menu-positioner {
 }
 .em-check[data-indeterminate]::before {
   content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
   width: 8px;
   height: 2px;
   background: currentColor;
