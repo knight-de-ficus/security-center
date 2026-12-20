@@ -1,6 +1,7 @@
 [
   "src/app/[locale]/(admin)/(main)/(pages)/blank/page.tsx",
   "src/app/[locale]/(admin)/(main)/(tables)/basic-tables/page.tsx",
+  "src/app/[locale]/(admin)/(main)/ai-assistant/page.tsx",
   "src/app/[locale]/(admin)/(main)/calendar/page.tsx",
   "src/app/[locale]/(admin)/(main)/charts/page.tsx",
   "src/app/[locale]/(admin)/(main)/dashboard-widgets/page.tsx",

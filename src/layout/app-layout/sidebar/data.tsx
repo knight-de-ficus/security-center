@@ -35,6 +35,11 @@ export const menuSections: {
         key: "securityVulnerabilities",
         path: "/vulnerabilities",
       },
+      {
+        icon: <PageIcon className="size-6" />,
+        key: "securityAssistant",
+        path: "/ai-assistant",
+      },
     ],
   },
   {

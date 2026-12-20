@@ -14,9 +14,12 @@ async function pages(dir) {
     )
   ).flat();
 }
+const inventory = JSON.parse(
+  await readFile("scripts/page-inventory.json", "utf8"),
+);
 assert.deepEqual(
   (await pages("src/app")).sort(),
-  JSON.parse(await readFile("scripts/page-inventory.json", "utf8")),
+  inventory,
   "Page inventory changed; explicit user approval is required",
 );
 const en = JSON.parse(await readFile("src/messages/en.json", "utf8"));
@@ -34,5 +37,5 @@ assert.deepEqual(
   "Template translations differ",
 );
 console.log(
-  "Template checks passed: 23 pages, matching English/Chinese template keys.",
+  `Template checks passed: ${inventory.length} pages, matching English/Chinese template keys.`,
 );
