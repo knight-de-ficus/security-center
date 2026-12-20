@@ -1,52 +1,51 @@
 "use client";
-import { useState } from "react";
-import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
-import { buttonVariants } from "@/components/ui/button";
+import { useState, useSyncExternalStore } from "react";
+import ChartLoadingStage from "@/components/common/chart/loading-stage";
 import PageHeader from "../shared/page-header";
 import PeriodControl from "../shared/period-control";
-import MetricStyleSelector from "../shared/metric-style-selector";
-import OverviewMetrics from "./overview-metrics";
-import { initialVulnerabilities, isActive } from "../data";
-import PriorityList from "./priority-list";
+import { demoFindings } from "../demo-data";
+import HomeMetrics from "./home-metrics";
 import RiskAnalysis from "./risk-analysis";
-import TeamRisk from "./team-risk";
-import RemediationQueue from "./remediation-queue";
+import DepartmentComparison from "./department-comparison";
+import Attention from "./attention";
+
+// At shorter heights the plots keep their readable minimum and the page scrolls.
+function getExtraChartHeight() {
+  if (window.innerWidth < 1024) return 0;
+  return Math.min(260, Math.max(0, Math.floor((window.innerHeight - 922) / 2)));
+}
+
+function subscribeToResize(onResize: () => void) {
+  window.addEventListener("resize", onResize);
+  return () => window.removeEventListener("resize", onResize);
+}
+
 export default function SecurityOverview() {
-  const t = useTranslations("security");
   const [days, setDays] = useState(30);
-  const active = initialVulnerabilities.filter(isActive);
+  const extraHeight = useSyncExternalStore(
+    subscribeToResize,
+    getExtraChartHeight,
+    () => 0,
+  );
   return (
     <>
       <PageHeader
         page="overview"
-        action={
-          <>
-            <MetricStyleSelector />
-            <PeriodControl days={days} onChange={setDays} />
-            <Link
-              className={buttonVariants({ variant: "security" })}
-              href="/vulnerabilities"
-            >
-              {t("viewOpenTickets")}
-            </Link>
-          </>
-        }
+        action={<PeriodControl days={days} onChange={setDays} />}
       />
-      <OverviewMetrics items={initialVulnerabilities} />
-      {/* Combined analysis band: trend (2) + severity distribution (1) */}
-      <RiskAnalysis days={days} items={initialVulnerabilities} />
-      <div className="sec-grid sec-secondary-grid">
-        <TeamRisk items={initialVulnerabilities} />
-        <RemediationQueue items={initialVulnerabilities} />
-      </div>
-      <PriorityList
-        items={active
-          .filter((v) => v.severity === "critical")
-          .slice()
-          .sort((a, b) => a.due.localeCompare(b.due))
-          .slice(0, 4)}
-      />
+      <ChartLoadingStage chartCount={2}>
+        <div className="sec-demo-stack sec-demo-home">
+          <HomeMetrics />
+          <RiskAnalysis
+            days={days}
+            items={demoFindings}
+            split
+            height={165 + extraHeight}
+          />
+          <DepartmentComparison height={213 + extraHeight} />
+          <Attention />
+        </div>
+      </ChartLoadingStage>
     </>
   );
 }

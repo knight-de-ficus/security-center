@@ -4,7 +4,15 @@ import type { MetricAppearance } from "@/utils/metric-appearance";
 import { cn } from "@/utils";
 interface MetricSummaryProps {
   label: string;
-  items: { label: string; value: string; unit: string; lead?: boolean }[];
+  items: {
+    label: string;
+    value: string;
+    unit: string;
+    lead?: boolean;
+    change?: ReactNode;
+    action?: ReactNode;
+    decoration?: ReactNode;
+  }[];
   context?: ReactNode;
   footer?: ReactNode;
   compact?: boolean;
@@ -41,6 +49,7 @@ export default function MetricSummary({
       className={cn(
         "sec-band sec-metric-surface",
         compact && "sec-metric-compact",
+        items.some((item) => item.change) && "sec-demo-metrics",
       )}
       aria-label={label}
       onPointerMove={moveReflection}
@@ -57,11 +66,16 @@ export default function MetricSummary({
             data-columns={3}
             className={`sec-band-metric ${item.lead && !compact ? "sec-band-lead" : "sec-band-compact"}`}
           >
+            {item.decoration}
             <dt>{item.label}</dt>
             <dd>
               {item.value}
-              <small>{item.unit}</small>
+              {item.unit && <small>{item.unit}</small>}
+              {item.change}
             </dd>
+            {item.action && (
+              <dd className="sec-demo-metric-action">{item.action}</dd>
+            )}
           </div>
         ))}
       </dl>
